@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Roulette AI Best Predictor – Professional Trend Analyzer</title>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <h1><i class="fas fa-chart-line"></i> Roulette AI Best Predictor</h1>
+    <p class="subtitle">
+      Professional Trend Analyzer with Advanced AI Prediction System (1-16 Spin
+      Patterns)
+    </p>
+
+    <div class="container">
+      <div class="card full-width suggestion-box">
+        <div id="suggestion">WAITING FOR DATA...</div>
+        <div id="confidence">Analyzing History...</div>
+        <div id="reasoning">--</div>
+        <div id="streak" style="margin-top: 10px; font-weight: bold">
+          Streak: --
+        </div>
+        <div id="alternation" style="color: var(--warn); margin-top: 5px"></div>
+        <div class="hot-numbers" id="hotNumbers"></div>
+
+        <div class="prediction-grid">
+          <div class="prediction-card">
+            <div class="prediction-title">Dozen Prediction</div>
+            <div id="dozenPrediction" class="prediction-value">--</div>
+            <div id="dozenConfidence" class="prediction-confidence">--</div>
+          </div>
+          <div class="prediction-card">
+            <div class="prediction-title">Column Prediction</div>
+            <div id="columnPrediction" class="prediction-value">--</div>
+            <div id="columnConfidence" class="prediction-confidence">--</div>
+          </div>
+          <div class="prediction-card">
+            <div class="prediction-title">Parity Prediction</div>
+            <div id="parityPrediction" class="prediction-value">--</div>
+            <div id="parityConfidence" class="prediction-confidence">--</div>
+          </div>
+          <div class="prediction-card">
+            <div class="prediction-title">Range Prediction</div>
+            <div id="rangePrediction" class="prediction-value">--</div>
+            <div id="rangeConfidence" class="prediction-confidence">--</div>
+          </div>
+          <div class="prediction-card" style="grid-column: span 2">
+            <div class="prediction-title">Predicted Numbers (Smart Pick)</div>
+            <div
+              id="numberPrediction"
+              class="prediction-value"
+              style="font-size: 1.2em; color: var(--warn)"
+            >
+              --
+            </div>
+            <div id="numberReasoning" class="prediction-confidence">
+              Matches 0 criteria
+            </div>
+          </div>
+        </div>
+
+        <div class="analysis-panel">
+          <div class="analysis-title">AI Analysis Report</div>
+          <div id="aiAnalysis" class="analysis-item">
+            Waiting for sufficient data...
+          </div>
+          <div class="progress-bar">
+            <div
+              id="aiConfidenceBar"
+              class="progress-fill"
+              style="width: 0%"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Advanced AI Section -->
+        <div class="ai-recommendation">
+          <div class="ai-recommendation-title">AI RECOMMENDATION</div>
+          <div id="aiRecommendation" class="ai-recommendation-text">
+            Waiting for AI analysis...
+          </div>
+          <div class="ai-confidence-meter">
+            <div
+              id="aiConfidenceFill"
+              class="ai-confidence-fill"
+              style="width: 0%"
+            ></div>
+          </div>
+          <div class="ai-model-weights">
+            <div class="model-weight">
+              <span class="ai-model-indicator model-ensemble">E</span>
+              <div class="weight-bar">
+                <div
+                  id="ensembleWeight"
+                  class="weight-fill"
+                  style="width: 40%"
+                ></div>
+              </div>
+              <span id="ensemblePercent">40%</span>
+            </div>
+            <div class="model-weight">
+              <span class="ai-model-indicator model-neural">N</span>
+              <div class="weight-bar">
+                <div
+                  id="neuralWeight"
+                  class="weight-fill"
+                  style="width: 35%"
+                ></div>
+              </div>
+              <span id="neuralPercent">35%</span>
+            </div>
+            <div class="model-weight">
+              <span class="ai-model-indicator model-markov">M</span>
+              <div class="weight-bar">
+                <div
+                  id="markovWeight"
+                  class="weight-fill"
+                  style="width: 25%"
+                ></div>
+              </div>
+              <span id="markovPercent">25%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ai-insight">
+          <div class="ai-insight-title">AI INSIGHT</div>
+          <div id="aiInsight" class="ai-insight-text">
+            Waiting for sufficient data...
+          </div>
+        </div>
+
+        <div class="ai-performance-metrics">
+          <div class="metric-card">
+            <div class="metric-title">Prediction Accuracy</div>
+            <div id="accuracyMetric" class="metric-value">--%</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-title">Model Confidence</div>
+            <div id="confidenceMetric" class="metric-value">--%</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-title">Learning Progress</div>
+            <div id="learningMetric" class="metric-value">--%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <label>Add Number (0–36)</label>
+        <input
+          type="number"
+          id="commonInput"
+          min="0"
+          max="36"
+          placeholder="Type and press Enter"
+        />
+        <div class="button-group">
+          <button class="bet-btn" onclick="addBet()">
+            <i class="fas fa-coins"></i> BET
+          </button>
+          <button class="add-result-btn" onclick="addResult()">
+            <i class="fas fa-history"></i> ADD RESULT
+          </button>
+        </div>
+
+        <label>OCR Bulk Upload (Historical Data Only)</label>
+        <input
+          type="file"
+          accept="image/*"
+          multiple
+          onchange="readImages(this.files)"
+        />
+
+        <div class="info-box">
+          <i class="fas fa-info-circle"></i> BET entries count as actual bets
+          with profit/loss. ADD RESULT entries are historical data for analysis
+          only.
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-label">Asset</div>
+            <div class="stat-value" id="assetText">1000</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">Profit</div>
+            <div class="stat-value profit-positive" id="profitText">0</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">Loss</div>
+            <div class="stat-value profit-negative" id="lossText">0</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">Net Profit</div>
+            <div class="stat-value" id="netProfitText">0</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">Next Bet</div>
+            <div class="stat-value" id="nextBetText">30</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">Win Rate</div>
+            <div class="stat-value" id="winRateText">--</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <label>System Settings</label>
+        <div style="display: flex; gap: 10px">
+          <div style="flex: 1">
+            <label>Asset</label>
+            <input
+              type="number"
+              id="assetInput"
+              value="1000"
+              onchange="updateAsset()"
+            />
+          </div>
+          <div style="flex: 1">
+            <label>Base</label>
+            <input type="number" id="baseBet" value="30" />
+          </div>
+          <div style="flex: 1">
+            <label>Target</label>
+            <input type="number" id="target" value="90" />
+          </div>
+          <div style="flex: 1">
+            <label>Stop Loss</label>
+            <input type="number" id="stoploss" value="120" />
+          </div>
+        </div>
+        <label>Strategy</label>
+        <select id="strategy">
+          <option value="flat">Flat Bet</option>
+          <option value="martingale">Martingale</option>
+          <option value="anti">Anti-Martingale</option>
+          <option value="fibonacci">Fibonacci</option>
+          <option value="dalembert">D'Alembert</option>
+        </select>
+
+        <label>AI Settings</label>
+        <div class="ai-toggle-container">
+          <span class="ai-status">Advanced AI:</span>
+          <label class="ai-toggle">
+            <input type="checkbox" id="aiToggle" checked />
+            <span class="ai-slider"></span>
+          </label>
+          <span id="aiStatusText" class="ai-status active">Active</span>
+        </div>
+
+        <label>Sam Pattern Control</label>
+        <button id="samBtn" class="sam-btn" onclick="toggleSamPattern()">
+          <i class="fas fa-user-ninja"></i> Activate Sam Pattern (Predict Last
+          as Next)
+        </button>
+
+        <label>Data Management</label>
+        <div class="button-group">
+          <button class="import-btn" onclick="importData()">
+            <i class="fas fa-file-import"></i> Import JSON
+          </button>
+          <button class="export-btn" onclick="exportData()">
+            <i class="fas fa-download"></i> Export JSON
+          </button>
+        </div>
+        <button class="clear-btn" onclick="clearData()">
+          <i class="fas fa-trash"></i> Clear All Data
+        </button>
+      </div>
+
+      <div class="card full-width">
+        <div class="stats-grid" id="advanceStats"></div>
+        <div class="grid" id="colorGrid"></div>
+      </div>
+
+      <div class="card full-width">
+        <h3 style="text-align: center; margin-top: 0">
+          Roulette Board with Predictions
+        </h3>
+        <div class="roulette-board">
+          <div class="board-main-area">
+            <div class="board-zero-container" id="boardZeroContainer"></div>
+            <div class="board-grid" id="rouletteBoard"></div>
+            <div class="board-column-bets" id="columnBets"></div>
+          </div>
+          <div class="dozen-row">
+            <div class="dozen-area" id="dozen1">1st 12</div>
+            <div class="dozen-area" id="dozen2">2nd 12</div>
+            <div class="dozen-area" id="dozen3">3rd 12</div>
+          </div>
+          <div class="betting-areas">
+            <div class="betting-area" id="low">1-18</div>
+            <div class="betting-area" id="even">EVEN</div>
+            <div class="betting-area" id="red">RED</div>
+            <div class="betting-area" id="black">BLACK</div>
+            <div class="betting-area" id="odd">ODD</div>
+            <div class="betting-area" id="high">19-36</div>
+          </div>
+          <div class="prediction-legend">
+            <div class="legend-item">
+              <div class="legend-color" style="background: var(--dozen)"></div>
+              <span>Dozen</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-color" style="background: var(--column)"></div>
+              <span>Column</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-color" style="background: var(--parity)"></div>
+              <span>Parity</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-color" style="background: var(--range)"></div>
+              <span>Range</span>
+            </div>
+            <div class="legend-item">
+              <div
+                class="legend-color"
+                style="border: 2px solid white; background: gold"
+              ></div>
+              <span>Smart Numbers</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card full-width">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Num</th>
+              <th>Color</th>
+              <th>Doz</th>
+              <th>Col</th>
+              <th>O/E</th>
+              <th>H/L</th>
+              <th>Prediction</th>
+              <th>Result</th>
+              <th>Data</th>
+              <th>Asset</th>
+              <th>Bet</th>
+              <th>Total</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="log"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
